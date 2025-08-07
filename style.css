@@ -1,0 +1,110 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.game-board {
+    width: 80%;
+    height: 500px;
+    border: 1px solid black;
+    background: linear-gradient(#87CEEB, #E0F6FF);
+    margin: 0 auto;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 15px solid #0b8138;
+}
+
+.clouds {
+    position: absolute;
+    width: 550px;
+    animation: cloudsMove 20s linear infinite;
+    display: none; 
+}
+
+.pipe {
+    position: absolute;
+    bottom: 0;
+    width: 80px;
+    display: none; 
+}
+
+.mario {
+    position: absolute;
+    bottom: 0;
+    width: 150px;
+    display: none;
+}
+
+.jump {
+    animation: jump 500ms ease-in-out;
+}
+
+#score {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 2em;
+    font-family: sans-serif;
+    font-weight: bold;
+    color: #560404;
+    z-index: 10;
+    display: none;
+}
+
+#start-button {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    max-width: 300px;
+    cursor: pointer;
+    z-index: 15;
+}
+
+#game-over-image {
+    position: absolute;
+    width: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 20;
+}
+
+@keyframes movePipe {
+    from {
+        right: -80px;
+    }
+    to {
+        right: 100%;
+    }
+}
+
+@keyframes jump {
+    0% {
+        bottom: 0;
+    }
+    40% {
+        bottom: 200px;
+    }
+    50% {
+        bottom: 200px;
+    }
+    60% {
+        bottom: 200px;
+    }
+    100% {
+        bottom: 0;
+    }
+}
+
+@keyframes cloudsMove {
+    from {
+        left: -550px;
+    }
+    to {
+        left: 100%;
+    }
+}
